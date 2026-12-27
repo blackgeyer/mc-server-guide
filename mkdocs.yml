@@ -1,6 +1,5 @@
 site_name: mc-server-guide
 site_description: The advanced documentation about server administration and creating own public free server 
-site_url: https://blackgeyer.github.io/mc-server-guide/
 
 theme:
   name: material
