@@ -1,0 +1,729 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The advanced documentation about server administration and creating own public free server">
+      
+      
+      
+        <link rel="canonical" href="https://blackgeyer.github.io/mc-server-guide/guideserver/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../adminguide/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Server creation - mc-server-guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#guide-how-to-make-your-own-public-minecraft-server-without-cloud-vpses-services-or-extra-costs" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="mc-server-guide" class="md-header__button md-logo" aria-label="mc-server-guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            mc-server-guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Server creation
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="mc-server-guide" class="md-nav__button md-logo" aria-label="mc-server-guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    mc-server-guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server creation
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prelude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-1-installation-and-startup-script-aikars-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1: Installation and startup script (Aikar's flags)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-2-configuration-and-deep-performance-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2: Configuration and deep performance optimization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-3-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3: Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-4-going-online-and-tunneling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4: Going online and tunneling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes-and-how-to-avoid-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes and how to avoid them
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common mistakes and how to avoid them">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-check-that-everything-works-as-it-should" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to check that everything works as it should
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adminguide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#prelude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-1-installation-and-startup-script-aikars-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 1: Installation and startup script (Aikar's flags)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-2-configuration-and-deep-performance-optimization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 2: Configuration and deep performance optimization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-3-plugins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 3: Plugins
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#stage-4-going-online-and-tunneling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Stage 4: Going online and tunneling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#common-mistakes-and-how-to-avoid-them" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common mistakes and how to avoid them
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common mistakes and how to avoid them">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-check-that-everything-works-as-it-should" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to check that everything works as it should
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="guide-how-to-make-your-own-public-minecraft-server-without-cloud-vpses-services-or-extra-costs">Guide: how to make your own public Minecraft server without cloud VPSes, services or extra costs</h1>
+<p>In this guide I'll explain how to make your own public server that players from literally all over the world can join -- for free (self-host)
+Important disclaimer: Even this way, nobody cancelled the electricity and internet bills, but it's still better than paying right away for a domain plus hosting that gives you cut-down control instead of full access, which is bad.</p>
+<h2 id="prelude">Prelude</h2>
+<ol>
+<li>Take a look at your hardware. For the server to run comfortably you need decent hardware. That is:</li>
+<li>RAM: 8 GB (and leave some headroom for the OS and the JVM itself, so the system doesn't go into swap and kill the server process for running out of memory)</li>
+<li>Storage: at least SATA, or even better -- NVMe</li>
+<li>CPU: relatively modern, with good single-core performance</li>
+</ol>
+<p>Hosting a server over WI-FI isn't always the best idea, so I recommend plugging your PC (or whatever device you've got there) into the router via Ethernet, it's faster. But it'll kinda work over WI-FI too.</p>
+<ol>
+<li>Make sure you have the jdk installed. The version you need depends on which versions you want to support on your future server. For 1.20.5+ that's Java 21, and for newer releases (26.1+ is mentioned in the text) Java 25 is the relevant one. I recommend grabbing Java 25 right away, since it supports modern versions and is usually compatible with a number of earlier builds (although for specific versions like 1.20.5 it's safer to check the requirements of your chosen server software against Java 21/25).
+   EXP: If you want to squeeze the maximum performance out of your resources you can try Graal, but I'll only cover the tried and tested method with the JDK, because it's more popular and proven.</li>
+</ol>
+<p><strong>Checklist after the Prelude:</strong>
+   * Running <code>java -version</code> in the terminal shows the 64-bit Java version you need.
+   * There's free space on disk and in RAM, and the PC is connected by cable if possible.</p>
+<h2 id="stage-1-installation-and-startup-script-aikars-flags">Stage 1: Installation and startup script (Aikar's flags)</h2>
+<ol>
+<li>First things first, download the server software. The choice depends on what your server is going to be like:</li>
+<li><strong>Paper</strong>: The proven standard for most servers. Recommended if your server is just a regular one and not some huge thing.</li>
+<li><strong>Spigot</strong>: Outdated software that's pretty poorly optimized. Not recommended.</li>
+<li><strong>LeafMC</strong>: A Paper fork focused on more performance. The best candidate if you want to squeeze the most out of your hardware, but you lack the hardware/desire for the next one.</li>
+<li><strong>Folia</strong>: Very good software that holds up even huge servers with thousands of players, but it's hungry for RAM. I don't recommend it if your hardware is weak, better go with the previous one. Besides, most plugins don't support Folia because of how it works.</li>
+</ol>
+<p>I don't really want to go into software like Fabric and Sponge, I don't know how things work over there.
+   The guide is aimed primarily at Paper, but because of how forks work it also applies to LeafMC and other Paper forks.</p>
+<ol>
+<li>Create a folder anywhere (preferably with no folders containing unusual characters or other languages in the path), drop the jar you downloaded into it, open a terminal in that folder and type:
+   <code>java -jar (jar name).jar nogui</code>
+   (the nogui suffix is there so that launching the server doesn't open a resource-hungry graphical window with statistics)</li>
+</ol>
+<p>At first the server will NOT start, and that's normal. Some files, folders and eula.txt may appear in the folder, and that last one is what we need.</p>
+<p>eula.txt is there so you accept Mojang's agreement and the server can start. Open it and BEFORE changing the boolean value in it to true (which means "I agree"), I recommend reading the EULA itself, to avoid violating it and getting your server blocked.</p>
+<ol>
+<li><strong>Startup script with Aikar's flags:</strong>
+   Launching the server with a bare <code>java -jar ...</code> with no memory limits or garbage collector tuning is a so-so idea. Aikar's flags tune the <code>G1GC</code> garbage collector to reduce those rare but nasty freezes caused by memory cleanup.
+   The main rule: make <code>-Xms</code> and <code>-Xmx</code> <strong>the same</strong>, so memory is allocated right away and the JVM doesn't waste effort constantly resizing the heap during the game, and don't give <code>-Xmx</code> all of your PC's RAM (leave the OS and the JVM itself at least 1.5–4 GB of headroom).</li>
+</ol>
+<p>Example <code>start.sh</code> (Linux / macOS) for a heap of, say, <code>6G</code> (plug in your own value and the name of your <code>.jar</code>):
+   ```bash
+   #!/usr/bin/env bash
+   java -Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar paper.jar --nogui</p>
+<pre><code>
+Example `start.bat` (Windows):
+
+```bat
+@echo off
+java -Xms6G -Xmx6G -XX:+UseG1GC -XX:+ParallelRefProcEnabled -XX:MaxGCPauseMillis=200 -XX:+UnlockExperimentalVMOptions -XX:+DisableExplicitGC -XX:+AlwaysPreTouch -XX:G1NewSizePercent=30 -XX:G1MaxNewSizePercent=40 -XX:G1HeapRegionSize=8M -XX:G1ReservePercent=20 -XX:G1HeapWastePercent=5 -XX:G1MixedGCCountTarget=4 -XX:InitiatingHeapOccupancyPercent=15 -XX:G1MixedGCLiveThresholdPercent=90 -XX:G1RSetUpdatingPauseTimePercent=5 -XX:SurvivorRatio=32 -XX:+PerfDisableSharedMem -XX:MaxTenuringThreshold=1 -Dusing.aikars.flags=https://mcflags.emc.gs -Daikars.new.flags=true -jar paper.jar --nogui
+pause
+
+</code></pre>
+<p><em>(Important: all JVM flags go </em><em>before</em><em> <code>-jar &lt;name&gt;.jar</code>, while arguments like <code>--nogui</code> go </em><em>after</em><em>. If you're allocating a heap bigger than <code>12G</code>, it's better to take the Aikar's flag values for large amounts of memory separately from the official flags page rather than just changing numbers at random).</em></p>
+<p><strong>Checklist after Stage 1:</strong></p>
+<ul>
+<li><code>eula.txt</code> has been created and contains <code>eula=true</code>.</li>
+<li>The startup script runs without <code>Unrecognized VM option</code> and drops into the console with the server fully started.</li>
+</ul>
+<h2 id="stage-2-configuration-and-deep-performance-optimization">Stage 2: Configuration and deep performance optimization</h2>
+<ol>
+<li>After you've read (or haven't read) the EULA, change the key's value in eula.txt from false to true, start the server with the command from earlier and wait... Now your server is up, but... nobody can join it right now, and it's only up on localhost (locally on your machine).
+To join the server you need to add yourself to the whitelist. A whitelist means that NOBODY can join the server except those listed in it (by nickname).
+Type this in the terminal with the server process running:
+<code>whitelist add (your nickname)</code>
+or just turn the damn thing off:
+<code>whitelist off</code>
+<strong>HOWEVER</strong>: If you have a pirated Minecraft client rather than a licensed version, you will NOT be able to connect with <code>online-mode: true</code> enabled, even if you're in the whitelist or have turned it off. To join from such a client you need to shut the server down with:
+<code>stop</code>
+go into server.properties and change the value of the <code>online-mode:</code> key to <code>false</code> (and don't forget to set up external access/a tunnel for connecting from outside). But I strongly advise against this, because then any player can join with any nickname (even an admin's) and hack the server.</li>
+<li>To begin with, set the server up for sensible optimization and security:</li>
+<li>Lower the number of chunks sent for loading and simulation in server.properties from (whatever number) to 3-4 chunks, depending on your hardware. Note that in Paper it's important to distinguish between <strong><code>view-distance</code></strong> (how many chunks the player sees) and <strong><code>simulation-distance</code></strong> (the radius where entities, redstone and mechanics actually tick — simulation is the first thing worth cutting, without going below reasonable values, and only then look at render distance).</li>
+<li>Configure network packet compression (<code>network-compression-threshold</code>) and restrict the limits/volume of network packets to save traffic.</li>
+<li>Restrict mob spawning and entity activation ranges in the Paper/world configs, so that crowds of mobs, hoppers and farms don't eat up the whole server tick (TPS).</li>
+<li>
+<p>etc.
+I won't list every single point, but you can trim what I listed above and optimize mobs and other stuff.</p>
+</li>
+<li>
+<p>I strongly recommend that before letting yourself (or your players) onto the server, you pre-generate the world's chunks and set up a border of, say, 10000x10000 blocks. The thing is, if players scatter across the world and keep generating new chunks, that quickly leads to freezes or even crashes. So pre-generating the world's chunks saves your nerves.
+To pre-generate chunks use the Chunky plugin. Install it into the <code>/plugins/</code> folder and type something like:</p>
+</li>
+</ol>
+<pre><code class="language-text">chunky world world
+chunky shape square
+chunky center 0 0
+chunky radius 5000
+chunky start
+
+</code></pre>
+<p><em>(A radius of 5000 from the center gives a square of 10000x10000 blocks.)</em> And wait... wait a LOT, but it's better than flying around the world by hand and loading everything. And yes, keep the server running, because if it's shut off abruptly the pre-generated chunks can get corrupted.
+Oh, and also set up anti-xray in the Paper configs with <code>engine-mode: 2</code>, it's important so the server economy doesn't die.
+<strong>Checklist after Stage 2:</strong>
+* The server starts cleanly without crashes, you can join from the right account, and <code>whitelist</code> / <code>online-mode</code> are set up deliberately.
+* The world border and chunk pre-generation are running/finished, and TPS stays stable under load.</p>
+<h2 id="stage-3-plugins">Stage 3: Plugins</h2>
+<p>Here comes the most interesting part. Don't download unverified or badly made plugins, they can either infect your PC with malicious software (malware) or choke the server's main thread to death. I can give you a minimal basic list of FREE plugins:</p>
+<ul>
+<li><strong>LuckPerms</strong>: for conveniently setting up user and administrator permissions.</li>
+<li><strong>GrimAC</strong>: pretty much the best free anticheat, great at catching fly, killaura and other nonsense.</li>
+<li><strong>LibertyBans</strong>: for conveniently handing out punishments to users.</li>
+<li><strong>EssentialsX</strong>: this one depends on what you want:</li>
+<li>If you want good functionality, ready-made /home and /kit commands, economy and so on, then this is for you.</li>
+<li>
+<p>If you want every plugin to do one thing WELL and not conflict with other plugins, then this is NOT for you.</p>
+</li>
+<li>
+<p><strong>WorldGuard/FastAsyncWorldEdit</strong>: For land claims and such. Not needed if you want a pure vanilla server, but needed if you want proper protection against griefing.</p>
+</li>
+<li><strong>CoreProtect</strong>: the ULTIMATE MUST-HAVE, logs every action and lets you roll back all the griefers' evil deeds in an instant, and also expose what they did.</li>
+</ul>
+<h2 id="stage-4-going-online-and-tunneling">Stage 4: Going online and tunneling</h2>
+<p>On its own, a local server can't be reached from anywhere but your home network.
+I <strong>STRONGLY</strong> advise against letting people connect via your bare real IP, because:
+First: Not everyone has a static IP, so it can change, and the players who joined using the old one won't be able to anymore.
+Second: Bad actors can easily launch an L4 DDoS attack this way and take down your machine along with your whole home internet.</p>
+<p>So we'll look at the option with playit:
+It gives you a domain of sorts (a random one on the free plan) and protection of sorts against L4 DDoS.</p>
+<p>Sign up for playit, download and set up the agent on your local machine, create a tunnel (minecraft java, nothing else!) and that's it.</p>
+<h2 id="common-mistakes-and-how-to-avoid-them">Common mistakes and how to avoid them</h2>
+<ul>
+<li><strong>Gave <code>-Xmx</code> all of the computer's RAM:</strong> the system starts swapping, or it kills the server process for running out of memory. Leave a buffer for the OS and the JVM itself.</li>
+<li><strong>Put the flags after <code>-jar paper.jar</code>:</strong> the JVM simply won't see them. All <code>-XX</code> and <code>-Xms</code>/<code>-Xmx</code> must come <strong>before</strong> <code>-jar</code>.</li>
+<li><strong>Cut everything down to zero without measuring:</strong> if you slash simulation and limits blindly, farms and mob spawning will break, while the real cause of the lag may be sitting in one badly written plugin. Look at a performance profile first (for example, via Spark / timings), then cut.</li>
+<li><strong>Turned off <code>online-mode: true</code> and didn't set up account protection:</strong> anyone can join under the admin's nickname and wreak havoc.</li>
+<li><strong>Abruptly killed the process during chunk generation or saving:</strong> you can end up with broken chunks or lose some data — shut the server down properly with <code>stop</code>.</li>
+</ul>
+<h3 id="how-to-check-that-everything-works-as-it-should">How to check that everything works as it should</h3>
+<ul>
+<li><strong>Checking flags and memory:</strong> on server startup there should be no errors about unknown options (<code>Unrecognized VM option</code>) in the console, and after several players join there should be no sharp drops caused by garbage collection.</li>
+<li><strong>Checking distance and TPS:</strong> look at TPS and MSPT under load and change values gradually (for example, <code>simulation-distance</code> first, then <code>view-distance</code> if needed), not everything at once.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

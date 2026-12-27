@@ -1,0 +1,890 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="The advanced documentation about server administration and creating own public free server">
+      
+      
+      
+        <link rel="canonical" href="https://blackgeyer.github.io/mc-server-guide/adminguide/">
+      
+      
+        <link rel="prev" href="../guideserver/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Server administration - mc-server-guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="green" data-md-color-accent="light-green">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#a-guide-to-healthy-minecraft-server-administration" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="mc-server-guide" class="md-header__button md-logo" aria-label="mc-server-guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            mc-server-guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Server administration
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="mc-server-guide" class="md-nav__button md-logo" aria-label="mc-server-guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    mc-server-guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Main
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guideserver/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server creation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server administration
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Server administration
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-technical-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The technical side
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The technical side">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prelude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-install-only-quality-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install only quality software
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Install only quality software">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-cautionary-tale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cautionary tale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plugin-sins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin sins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Backups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-security-above-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Security above all
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-social-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The social side
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The social side">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prelude_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-be-distrustful" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Be distrustful
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Be distrustful">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-cautionary-tale_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cautionary tale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-never-give-in-to-the-temptation-of-advertising-the-dirty-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Never give in to the temptation of advertising the "dirty way"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-legal-side-tos-server-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The legal side (ToS, server rules)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The legal side (ToS, server rules)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prelude_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prelude">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-write-rules-that-dont-strangle-players-but-dont-leave-chaos-either" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to write rules that don't strangle players but don't leave chaos either
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-technical-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The technical side
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The technical side">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prelude" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-install-only-quality-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Install only quality software
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Install only quality software">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-cautionary-tale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cautionary tale
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#plugin-sins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Plugin sins
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-backups" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Backups
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-security-above-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Security above all
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-social-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The social side
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The social side">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prelude_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#1-be-distrustful" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Be distrustful
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Be distrustful">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#a-cautionary-tale_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A cautionary tale
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-never-give-in-to-the-temptation-of-advertising-the-dirty-way" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Never give in to the temptation of advertising the "dirty way"
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-legal-side-tos-server-rules" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The legal side (ToS, server rules)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="The legal side (ToS, server rules)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#prelude_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prelude
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prelude">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#how-to-write-rules-that-dont-strangle-players-but-dont-leave-chaos-either" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        How to write rules that don't strangle players but don't leave chaos either
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="a-guide-to-healthy-minecraft-server-administration">A guide to healthy minecraft server administration</h1>
+<p>In this guide I'll look at how to be a good admin of your server — technically, socially and legally.
+By a "good admin" I mean someone who is fair, technically self-sufficient and useful, but isn't a doormat for the players and doesn't fall for naive scams. Also, an admin isn't necessarily some separate player with permissions below the owner's: it can be the owner themselves, but it's more practical to call it that.</p>
+<h2 id="the-technical-side">The technical side</h2>
+<h3 id="prelude">Prelude</h3>
+<p>To start with, stock up on a decompiler — for example, Recaf or at least Bytecode Viewer. You'll need them later for checking the quality of plugins. Download them only from official sites.
+As the decompilation method use Vineflower — in my opinion, a stable and proven option.</p>
+<h3 id="1-install-only-quality-software">1. Install only quality software</h3>
+<p>This is genuinely useful advice. If you stick to it, you improve the odds that your server won't turn into a circus of mismatched interfaces, designs, colors and freezes.</p>
+<h4 id="a-cautionary-tale">A cautionary tale</h4>
+<p>So let's say you're browsing the recent resources tab on SpigotMC (where the goods are, to put it mildly, really not great) and you see, let it be, a chat filter. The icon is a crusty AI picture, the description has a pile of emojis, and the author proudly declares that the filter will clean the chat of absolutely everything, like "2.87 million messages — 0 false positives". Naturally you download it, drop it into the <code>/plugins/</code> folder and run it on a live server with players. You decide to test the plugin: "does it even work?" — you type a couple of banned messages, they get detected and blocked, but you notice there's no configuration, messages can't be changed at all, and on top of that there's a bunch of extra commands built in. But you tell yourself: "Oh whatever, it works anyway!" — and that becomes the main mistake. A random player decides to type something like <code>aaaaaaaaaaaaaaaaaaaaaaaaaaaaa!</code> for a laugh, the plugin and the server can't take the joke, fly off into ReDoS, the world freezes, and 30 seconds later the server shuts down with a crash courtesy of WatchDog. It's a good lesson: not every plugin is a decent one, not by a long shot, and you need to check it before installing.</p>
+<p>In general, <strong>never</strong> download "cracks" of CMI, Vulkan and other software — they're either stuffed with backdoors or will walk off with your data, even if your wallet is half empty.</p>
+<h4 id="plugin-sins">Plugin sins</h4>
+<ol>
+<li><strong>Hardcoding:</strong> when messages, values or colors are baked right into the code instead of being read from the config or moved into separate variables. Hardcoding values isn't always bad — for example, there's no other way to get error messages at the configuration initialization stage, since the config system itself isn't up yet. But it is bad when message colors, boss bars, texts, required commands (for example, a ban command that isn't compatible with every build) or GUI items are nailed down.</li>
+</ol>
+<p>How to check: throw the plugin's <code>.jar</code> into a decompiler and go through the root files first (<code>Root Directory / Files</code>), and only then the classes.
+   * <strong>Red flag:</strong> the files contain only a config and <code>plugin.yml</code>, and the config has a bare minimum of keys without a proper set of messages for the claimed functionality.
+   * <strong>Blood flag:</strong> there's no config at all.
+   * <strong>Dark green flag:</strong> there are localization files or a <code>messages.yml</code>, and the config has exactly as many keys as the claimed features need.</p>
+<ol>
+<li><strong>Unchecked use of <code>java.util.regex</code>:</strong>
+   As in the cautionary tale: <code>java.util.regex</code> and patterns aren't dangerous in themselves and can run fast, but the safety and health of the thread depend on how the pattern itself is built.</li>
+</ol>
+<p>How to catch bad patterns: write a small test class in <strong>Java</strong> (specifically Java, not JavaScript) that takes a regular expression and a test string, times the check with a timeout (say, 10–15 seconds for real-time checks and 40–50 seconds for rare ones) and prints the duration. If the check takes too long or times out — the pattern is unsafe. Be sure to run suspicious expressions with <code>[a-z]</code>, <code>*</code> and <code>+</code> this way.</p>
+<ol>
+<li><strong>Check the plugin first:</strong>
+   Before running it on the main server, look through the code in a decompiler for:</li>
+<li>synchronous or constant I/O operations (disk, DB, YAML reads/writes);</li>
+<li>huge <code>if-else</code> / <code>switch-case</code> chains;</li>
+<li>an outright mess in the architecture.</li>
+</ol>
+<p>Even if there are no obvious red flags in the code, still run the plugin on a test server: check the commands, the general logic and that there are no freezes.
+   <strong>Important:</strong> don't test like a developer following the "ideal scenario", test like a regular player who'll enter a crooked argument or an empty value where nobody expects it.</p>
+<h3 id="2-backups">2. Backups</h3>
+<p>Make backups before every major or even minor update, and install a plugin like CoreProtect. It's like a safety fuse: if something goes wrong, you won't be left with nothing but the wreckage.</p>
+<h3 id="3-security-above-all">3. Security above all</h3>
+<p>This is the main principle. Protect accounts with operator/admin permissions (extra protection/passwords, so that strangers, or people close to you by accident, don't get into the PC or the account), set up bot protection if needed and don't turn off <code>online-mode</code> without good reason. Careful security saves a ton of time and nerves.</p>
+<h2 id="the-social-side">The social side</h2>
+<h3 id="prelude_1">Prelude</h3>
+<p>Now stock up not only on a decompiler, but on critical thinking too — you'll need it many more times.</p>
+<h3 id="1-be-distrustful">1. Be distrustful</h3>
+<p>It's true: don't trust just anyone. This often saves a server from being hacked. You shouldn't blindly trust even casual acquaintances and internet friends, no matter what loud oaths or "good reputation" they show off.</p>
+<h4 id="a-cautionary-tale_1">A cautionary tale</h4>
+<p>Let's say someone seemingly friendly DMs you, offering help or collaboration. You chat, at first everything looks normal, the person tries to worm their way into your trust — and then asks you to give them op "as a friend". Hand out the permissions without looking — and a couple of minutes later there's chaos on the server, permissions being handed out, bot spam and a wrecked world, and behind the "nice chat buddy" there may be someone entirely different from who they claimed to be.</p>
+<p>Online, people quite often spend years building trust or hide behind someone else's reputation for their own goals. Basic digital hygiene here is simple: don't give critical permissions to strangers and don't take anyone's word for it.</p>
+<h3 id="2-never-give-in-to-the-temptation-of-advertising-the-dirty-way">2. Never give in to the temptation of advertising the "dirty way"</h3>
+<p>The "dirty way" means aggressive ad spam on other people's servers, forums and chats. At the start it can give a short-lived spike in online players, but in the long run it hurts: your reputation gets spoiled, the project is seen as yet another one-day wonder, and owners of other servers start treating you with hostility. It's better to grow your audience honestly and keep a stable player count than to grab a quick peak and drown in negativity. Players today decide whether to stay on a server within the first couple of minutes — if the game itself and the atmosphere don't hook them, no aggressive advertising will keep them.</p>
+<h2 id="the-legal-side-tos-server-rules">The legal side (ToS, server rules)</h2>
+<h3 id="prelude_2">Prelude</h3>
+<p>You can put the decompiler away, but keep the critical thinking. And yes: either open the window or close it (or turn on the fan, if it's winter outside) — depending on which path you prefer.</p>
+<ul>
+<li><strong>The lawyer's path:</strong> if you want to give clear, honest rules without arbitrariness. On paper (or in a document) it looks great, but it demands attention: with leaky wording, players can look for loopholes and formally "not break anything". If you ban them for something that isn't written down directly, or change the rules retroactively without announcing it — trust in the administration drops fast. This path is built on sitting with an open window/ventilation, regularly closing loopholes when someone gets around them and honestly telling all players about updates to the rules.</li>
+<li><strong>The "take it easy" path:</strong> seems simple and effortless — write "the admin is always right" and generic phrases like "no griefing, no cheating". But in practice this undermines trust in the staff and creates the image of a petty tyrant. Players don't understand where the line is (for example, whether farming rewards with alts/bots counts as a violation if it isn't spelled out), and decisions start looking random and mood-dependent.</li>
+</ul>
+<p>In my opinion, the "lawyer's path" is still the one closer to fair administration — it doesn't turn the rules into a set of unspoken agreements.</p>
+<h4 id="how-to-write-rules-that-dont-strangle-players-but-dont-leave-chaos-either">How to write rules that don't strangle players but don't leave chaos either</h4>
+<p>It all depends on the server's theme, audience, mechanics and region. Rules should be written with real player behavior, how the plugins work and specific exceptions in mind.</p>
+<p>Example: on a political/city-building server they introduce a rule like "warn three times before attacking within a city's territory, or get banned for 9 days". But in actual gameplay the attacker can start breaking buildings and stealing resources right away, the defenders panic and type in chat, and an ordinary antispam mutes the defenders for "repetitive messages". As a result the rule works in the violator's favor. So when writing rules it's always useful to play such situations through in advance and take plugin behavior into account.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
